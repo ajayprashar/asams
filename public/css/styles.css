@@ -449,6 +449,39 @@ main {
   margin-top: 0.35rem;
 }
 
+.doc ol ol {
+  list-style-type: lower-alpha;
+  margin-top: 0.35rem;
+}
+
+.doc .article-label {
+  margin: 2.5rem 0 0.25rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.doc .article-label + h2 {
+  margin-top: 0.35rem;
+}
+
+.note {
+  margin: 1.25rem 0;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: rgba(232, 241, 246, 0.55);
+  border-radius: 10px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.note strong {
+  color: var(--ink);
+}
+
 .leader-grid,
 .award-list,
 .doc-list {
