@@ -9,9 +9,13 @@ npm run dev              # Astro + EmDash local server
 npm run build            # Production build
 npm run deploy           # Build + wrangler deploy
 npx emdash types         # Regenerate types from a running site
+npx wrangler login       # Cloudflare OAuth for Wrangler (once per machine)
+npx wrangler whoami      # Confirm Wrangler auth
 ```
 
 Admin UI: `http://localhost:4321/_emdash/admin`
+
+Wrangler login was completed on this machine on 2026-11-29. `cf auth login` is separate and optional.
 
 ## Key files
 
@@ -33,6 +37,7 @@ Admin UI: `http://localhost:4321/_emdash/admin`
 - All CMS content routes stay server-rendered (`output: "server"`).
 - Image fields are objects; render with `<Image image={...} />` from `emdash/ui`.
 - Do not commit `.env` or Wrangler secrets.
+- This project has `wrangler.jsonc`, so use Wrangler for `dev` / `build` / `deploy`. Prefer `cf` for Cloudflare API/resource tasks (DNS, zones, account) unless migrating to `cloudflare.config.ts`.
 
 ## Skills
 

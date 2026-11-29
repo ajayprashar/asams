@@ -45,3 +45,15 @@ git checkout static-pre-emdash-2026-11-29
 ```
 
 Or checkout `backup/static-html-2026-11-29`.
+
+## Cloudflare setup progress
+
+| Step | Status | Notes |
+| --- | --- | --- |
+| Cloudflare agent skills + MCP | Done | Skills under `~/.agents/skills` and project `.agents/skills`; MCP in `.cursor/mcp.json` |
+| `cf` CLI installed | Done | `cf` v0.15.0 (`npm install -g cf`) |
+| Wrangler login | Done (2026-11-29) | `npx wrangler login` → Successfully logged in; verify with `npx wrangler whoami` |
+| `cf auth login` | Pending | Separate from Wrangler; complete device OAuth if using `cf` |
+| First `npm run deploy` | Succeeded (2026-11-29) | After enabling R2, created `asams-media`; bound existing KV `asams-session` (`SESSION`); D1 `asams` ID in `wrangler.jsonc` |
+| Worker URL | Live | https://asams.aprashar.workers.dev |
+| EmDash D1 migrations | Done (2026-11-29) | Applied pending `075`–`098` via `emdash migrate` (took over stale lock); `--check` should be clean |

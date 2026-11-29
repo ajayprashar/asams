@@ -3,6 +3,9 @@
 		"emdash-docs": {
 			"type": "http",
 			"url": "https://docs.emdashcms.com/mcp"
+		},
+		"cloudflare": {
+			"url": "https://mcp.cloudflare.com/mcp"
 		}
 	}
 }

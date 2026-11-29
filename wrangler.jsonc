@@ -3,11 +3,14 @@
 	"name": "asams",
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
-	"compatibility_flags": ["nodejs_compat"],
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "asams",
+			"database_id": "3c2968e7-f8f7-4e90-8d04-0ea15240bcdd",
 		},
 	],
 	"r2_buckets": [
@@ -16,17 +19,33 @@
 			"bucket_name": "asams-media",
 		},
 	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "7f925be171744ef687f328faccd0fddf",
+		},
+	],
 	// Co-editing rooms, one Durable Object per entry being edited
 	"durable_objects": {
-		"bindings": [{ "name": "EMDASH_ROOMS", "class_name": "EmDashRoom" }],
+		"bindings": [
+			{
+				"name": "EMDASH_ROOMS",
+				"class_name": "EmDashRoom"
+			}
+		],
 	},
 	"exports": {
-		"EmDashRoom": { "type": "durable-object", "storage": "sqlite" },
+		"EmDashRoom": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		},
 	},
 	// Sandboxed plugins require Worker Loader, available on Workers paid plans. Uncomment to enable:
 	// "worker_loaders": [{ "binding": "LOADER" }],
 	// General maintenance cron trigger
 	"triggers": {
-		"crons": ["* * * * *"],
+		"crons": [
+			"* * * * *"
+		],
 	},
 }
