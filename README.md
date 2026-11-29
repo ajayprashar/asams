@@ -4,6 +4,10 @@ Modern static rebuild of [asams.org](https://www.asams.org/) for the American So
 
 Phase 1 informational site — content migrated from the live Xara site, redesigned for GitHub + Cloudflare Pages.
 
+## Design note
+
+The current visual direction was influenced by [kovalseo.com](https://kovalseo.com/), adapted into a more document-friendly and institutionally appropriate style for ASAMS.
+
 ## Local preview
 
 ```powershell
