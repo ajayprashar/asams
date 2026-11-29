@@ -1,0 +1,64 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getSiteUser, isMember, memberLoginHref } from "../../utils/auth";
+import { memberDocumentGroups } from "../../utils/member-documents";
+
+const user = getSiteUser(Astro.locals);
+
+if (!isMember(user)) {
+	return Astro.redirect(memberLoginHref("/members/documents"));
+}
+---
+
+<Base
+	title="Member documents"
+	description="ASAMS minutes and reports for signed-in members"
+	currentPath="/members/documents"
+>
+	<header class="page-hero">
+		<p class="eyebrow">Members</p>
+		<h1>Member documents</h1>
+		<p>
+			Minutes and reports for signed-in members. Local mirrors will replace
+			legacy secure-host links as files are supplied.
+		</p>
+	</header>
+
+	<article class="doc">
+		<p class="note">
+			<strong>Legacy links.</strong> Some files still open on
+			<code>asams.org/secure/</code> and may prompt for the old host credentials
+			until PDFs are uploaded under <code>public/members-docs/</code>.
+		</p>
+
+		{
+			memberDocumentGroups.map((group) => (
+				<>
+					<h2>{group.heading}</h2>
+					<div class="doc-list">
+						{group.items.map((item) => (
+							<div class="doc-item">
+								<a
+									href={item.href}
+									target={item.source === "legacy" ? "_blank" : undefined}
+									rel={item.source === "legacy" ? "noopener" : undefined}
+								>
+									{item.title}
+								</a>
+								<span>
+									{item.note}
+									{item.source === "legacy" ? " · opens legacy host" : ""}
+								</span>
+							</div>
+						))}
+					</div>
+				</>
+			))
+		}
+
+		<div class="link-row" style="margin-top: 2rem;">
+			<a href="/members">Back to member portal</a>
+			<a href="/minutes">Public minutes page</a>
+		</div>
+	</article>
+</Base>

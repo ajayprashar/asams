@@ -1,15 +1,19 @@
 ---
+import { getSiteUser, isMember } from "../utils/auth";
+
 interface Props {
 	currentPath?: string;
 }
 
 const { currentPath = "/" } = Astro.props;
+const user = getSiteUser(Astro.locals);
+const signedIn = isMember(user);
 
 const isActive = (path: string) =>
 	currentPath === path || currentPath.startsWith(`${path}/`);
 
 const aboutActive = ["/about", "/officers", "/berry-award"].some(isActive);
-const membersActive = ["/membership", "/moc"].some(isActive);
+const membersActive = ["/membership", "/moc", "/members"].some(isActive);
 const resourcesActive = [
 	"/minutes",
 	"/ethics",
@@ -78,6 +82,23 @@ const governanceActive = ["/constitution", "/bylaws"].some(isActive);
 					Members
 				</button>
 				<div class="nav-dropdown" id="nav-members">
+					{
+						signedIn ? (
+							<a
+								href="/members"
+								aria-current={isActive("/members") ? "page" : undefined}
+							>
+								Member portal
+							</a>
+						) : (
+							<a
+								href="/members/login"
+								aria-current={isActive("/members/login") ? "page" : undefined}
+							>
+								Member login
+							</a>
+						)
+					}
 					<a
 						href="/membership"
 						aria-current={isActive("/membership") ? "page" : undefined}

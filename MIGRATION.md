@@ -57,3 +57,4 @@ Or checkout `backup/static-html-2026-11-29`.
 | First `npm run deploy` | Succeeded (2026-11-29) | After enabling R2, created `asams-media`; bound existing KV `asams-session` (`SESSION`); D1 `asams` ID in `wrangler.jsonc` |
 | Worker URL | Live | https://asams.aprashar.workers.dev |
 | EmDash D1 migrations | Done (2026-11-29) | Applied pending `075`–`098` via `emdash migrate` (took over stale lock); `--check` should be clean |
+| Phase 2 member portal | In progress | Nav Member login → EmDash auth; `/members` + `/members/documents` gated by session; legacy secure PDFs still linked until mirrored |

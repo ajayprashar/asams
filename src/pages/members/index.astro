@@ -1,0 +1,60 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+	displayName,
+	getSiteUser,
+	isMember,
+	memberLoginHref,
+} from "../../utils/auth";
+
+const user = getSiteUser(Astro.locals);
+const signedIn = isMember(user);
+
+if (!signedIn) {
+	return Astro.redirect(memberLoginHref("/members"));
+}
+---
+
+<Base title="Members" description="ASAMS member portal" currentPath="/members">
+	<header class="page-hero">
+		<p class="eyebrow">Members</p>
+		<h1>Member portal</h1>
+		<p>
+			Signed in as <strong>{displayName(user!)}</strong>. Secure society
+			documents and member tools live here.
+		</p>
+	</header>
+
+	<article class="doc">
+		<div class="link-row">
+			<a href="/members/documents">Member documents</a>
+			<a href="/membership">Membership info</a>
+			<a href="/moc">Continuing certification</a>
+			<form method="post" action="/api/members/logout" class="inline-form">
+				<button type="submit" class="btn btn-secondary">Sign out</button>
+			</form>
+		</div>
+
+		<h2>What you can do</h2>
+		<ul>
+			<li>
+				Open <a href="/members/documents">member documents</a> (minutes and
+				reports previously behind the legacy secure host).
+			</li>
+			<li>
+				Review public membership and dues guidance on
+				<a href="/membership">Membership</a>.
+			</li>
+			<li>
+				Editors and officers with higher EmDash roles can also use
+				<a href="/_emdash/admin">site admin</a>.
+			</li>
+		</ul>
+
+		<p class="note">
+			<strong>Access model.</strong> Members are EmDash users with at least the
+			Subscriber role. An officer invites you from Admin → Users; you create a
+			passkey on first sign-in.
+		</p>
+	</article>
+</Base>

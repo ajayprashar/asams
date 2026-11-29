@@ -14,7 +14,7 @@ Built with **Astro + EmDash** on **Cloudflare Workers** (D1 database, R2 media).
 | D1 | CMS database |
 | R2 | Media storage |
 
-Phase 1 keeps the public informational site. Phase 2 can add membership features on the same stack.
+Phase 1 is the public informational site. **Phase 2** adds member login (EmDash Subscribers) and a gated member portal.
 
 ## Design
 
@@ -100,8 +100,18 @@ Non-interactive apply also needs `--expected-target-fingerprint` from `--status`
 | `/minutes`, `/ethics`, `/practice-guidelines`, `/archive` | Resources |
 | `/constitution`, `/bylaws` | Governance |
 | `/posts`, `/posts/:slug` | CMS updates |
+| `/members`, `/members/login`, `/members/documents` | Member portal (signed-in Subscribers+) |
 | `/category/:slug`, `/tag/:slug` | Update taxonomies |
 | `/:slug` | Additional CMS pages |
+
+### Member access (Phase 2)
+
+1. In EmDash admin → **Users**, invite the member and choose role **Subscriber** (or higher).
+2. They open **Members → Member login** (or `/members/login`), complete the passkey / invite flow.
+3. After sign-in, open **Member portal** (`/members`) for documents and tools.
+4. Sign out from the portal (POST `/api/members/logout`).
+
+Editors already signed into admin are already members for portal gates (role ≥ Subscriber).
 
 ## Documents
 

@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+	getSiteUser,
+	isMember,
+	memberLoginHref,
+} from "../../utils/auth";
+
+const user = getSiteUser(Astro.locals);
+const returnTo = Astro.url.searchParams.get("returnTo") || "/members";
+
+if (isMember(user)) {
+	return Astro.redirect("/members");
+}
+
+// EmDash owns the passkey / invite login UI.
+return Astro.redirect(memberLoginHref(returnTo));
+---
+
+<Base title="Member login" currentPath="/members/login">
+	<header class="page-hero">
+		<p class="eyebrow">Members</p>
+		<h1>Member login</h1>
+		<p>Redirecting to secure sign-in…</p>
+	</header>
+</Base>

@@ -38,6 +38,7 @@ Wrangler login was completed on this machine on 2026-11-29. `cf auth login` is s
 - Image fields are objects; render with `<Image image={...} />` from `emdash/ui`.
 - Do not commit `.env` or Wrangler secrets.
 - This project has `wrangler.jsonc`, so use Wrangler for `dev` / `build` / `deploy`. Prefer `cf` for Cloudflare API/resource tasks (DNS, zones, account) unless migrating to `cloudflare.config.ts`.
+- Phase 2 member gates use `Astro.locals.user` (EmDash session). Keep `/members/*` behind `isMember()`; invite members as EmDash **Subscriber** or higher.
 
 ## Skills
 

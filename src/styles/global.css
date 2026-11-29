@@ -708,3 +708,10 @@ main {
   filter: grayscale(1);
 }
 .updates-aside .link-row { margin-top: 0.75rem; }
+
+/* Member portal */
+.inline-form { display: inline; margin: 0; }
+.inline-form .btn {
+  cursor: pointer;
+  font: inherit;
+}
