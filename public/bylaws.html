@@ -18,19 +18,39 @@
         <span class="brand-text"><strong>ASAMS</strong><span>American Society of Aerospace Medicine Specialists</span></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary">
+            <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="officers.html">Officers</a>
-        <a href="berry-award.html">Berry Award</a>
-        <a href="membership.html">Membership</a>
-        <a href="minutes.html">Minutes</a>
-        <a href="ethics.html">Ethics</a>
-        <a href="practice-guidelines.html">Guidelines</a>
-        <a href="moc.html">MOC</a>
-        <a href="constitution.html">Constitution</a>
-        <a href="bylaws.html" aria-current="page">Bylaws</a>
-        <a href="archive.html">Archive</a>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-about">About</button>
+          <div class="nav-dropdown" id="nav-about">
+          <a href="about.html">About the Society</a>
+          <a href="officers.html">Officers</a>
+          <a href="berry-award.html">Berry Award</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-members">Members</button>
+          <div class="nav-dropdown" id="nav-members">
+          <a href="membership.html">Membership</a>
+          <a href="moc.html">Continuing Certification</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-resources">Resources</button>
+          <div class="nav-dropdown" id="nav-resources">
+          <a href="minutes.html">Minutes</a>
+          <a href="ethics.html">Ethics</a>
+          <a href="practice-guidelines.html">Practice Guidelines</a>
+          <a href="archive.html">Archive</a>
+          </div>
+        </div>
+        <div class="nav-group is-active">
+          <button type="button" aria-expanded="false" aria-controls="nav-governance">Governance</button>
+          <div class="nav-dropdown" id="nav-governance">
+          <a href="constitution.html">Constitution</a>
+          <a href="bylaws.html" aria-current="page">Bylaws</a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -42,9 +62,25 @@
       <p>Full text. Last amended May 20, 2026.</p>
     </header>
 
-    <article class="doc">
+    <div class="doc-layout">
+            <aside class="doc-toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+          <li><a href="#article-i-membership">Article I: Membership</a></li>
+          <li><a href="#article-ii-officers">Article II: Officers</a></li>
+          <li><a href="#article-iii-board-of-governors">Article III: Board of Governors</a></li>
+          <li><a href="#article-iv-nominations-and-elections">Article IV: Nominations and elections</a></li>
+          <li><a href="#article-v-committees">Article V: Committees</a></li>
+          <li><a href="#article-vi-meetings">Article VI: Meetings</a></li>
+          <li><a href="#article-vii-dues">Article VII: Dues</a></li>
+          <li><a href="#article-viii-funding-and-finances">Article VIII: Funding and finances</a></li>
+          <li><a href="#article-ix-amendments">Article IX: Amendments</a></li>
+          <li><a href="#article-x-dissolution">Article X: Dissolution</a></li>
+        </ol>
+      </aside>
+      <article class="doc">
       <p class="article-label">Article I</p>
-      <h2>Membership</h2>
+      <h2 id="article-i-membership">Membership</h2>
 
       <h3>Section 1. Essential qualifications for membership</h3>
       <p><strong>A. General criteria for membership.</strong> Except as specifically provided elsewhere in these bylaws, all members of the Society must comply with the following criteria:</p>
@@ -100,7 +136,7 @@
       <p><strong>B.</strong> The Membership Committee will insure that members are placed in the appropriate category of membership.</p>
 
       <p class="article-label">Article II</p>
-      <h2>Officers</h2>
+      <h2 id="article-ii-officers">Officers</h2>
 
       <h3>Section 1. Elected officers</h3>
       <p><strong>A.</strong> The officers elected by the Members shall be a President, Vice-President, Secretary and Treasurer.</p>
@@ -124,7 +160,7 @@
       <p><strong>C.</strong> Should, for any reason, the Secretary and/or Treasurer not be able to fulfill the responsibilities of their respective office, the President may appoint replacements to fill the unexpired term.</p>
 
       <p class="article-label">Article III</p>
-      <h2>Board of Governors</h2>
+      <h2 id="article-iii-board-of-governors">Board of Governors</h2>
       <p><strong>A.</strong> The governing body of the Society shall be a Board of Governors (BOG) which shall consist of the officers listed in Article II, the Chairperson of all standing committees, and three (3) at large members elected by the membership. Each year one (1) BOG at large member shall be elected to serve as a Board of Governor for a three (3) year term. The BOG members shall conform their conduct and perform their duties in a manner consistent with a published Ethics Policy adopted by the BOG.</p>
       <p><strong>B.</strong> In addition, each Aerospace Medicine Residency Program, accredited by the Accreditation Council for Graduate Medical Education, may appoint one representative to the Board of Governors. The Program Directors for each aerospace medicine residency program will be requested to establish a procedure for the selection of one (1) ASAMS Member to serve as a representative for their program on the Board of Governors.</p>
       <p><strong>C.</strong> The Board of Governors shall be empowered to transact all business in the name of the Society between annual meetings or special meetings by majority vote except that a 2/3rds vote of a quorum of the Board of Governors shall be required for the expenditure of more than 25% of the unobligated money in the Society’s treasury.</p>
@@ -136,7 +172,7 @@
       <p><strong>I.</strong> In the event of a tie vote among the Members of the Board, the Chairperson will cast the deciding vote.</p>
 
       <p class="article-label">Article IV</p>
-      <h2>Nominations and elections</h2>
+      <h2 id="article-iv-nominations-and-elections">Nominations and elections</h2>
       <p><strong>A.</strong> Nominations for all elected officers of the Society shall be submitted by the Nominating Committee. Those nominated by the Nominating Committee will be contacted to determine their willingness to serve prior to being placed on the ballot. The proposed ballot shall then be sent to the Board of Governors not later than two (2) months preceding the annual meeting.</p>
       <p><strong>B. Elections.</strong></p>
       <ol>
@@ -151,7 +187,7 @@
       </ol>
 
       <p class="article-label">Article V</p>
-      <h2>Committees</h2>
+      <h2 id="article-v-committees">Committees</h2>
 
       <h3>Section 1. Standing committees</h3>
       <p>The Standing Committees shall be as indicated below. Each committee shall consist of membership needed to accomplish required tasks as determined by the committee chairperson in consultation with the president. To represent the Society’s interests and to dutifully meet our Constituent obligations to AsMA, the Chairperson of each Society standing committee will volunteer to serve as a member of the corresponding AsMA committee.</p>
@@ -167,11 +203,11 @@
       <p>The President may appoint special committees as he/she may deem necessary with such membership as he/she may consider appropriate. Special committees shall be appointed only for the duration of the appointing President’s tenure of office but may be continued at the option of the succeeding President.</p>
 
       <p class="article-label">Article VI</p>
-      <h2>Meetings</h2>
+      <h2 id="article-vi-meetings">Meetings</h2>
       <p>In all matters not covered by the Constitution or By-Laws, the provisions of Robert’s Rules of Order shall apply.</p>
 
       <p class="article-label">Article VII</p>
-      <h2>Dues</h2>
+      <h2 id="article-vii-dues">Dues</h2>
       <h3>Section 1</h3>
       <p>Initiation fees, dues, and special assessments may be levied by simple majority vote of a quorum of the Members present at an annual meeting. Honorary Members are excused from paying dues.</p>
       <h3>Section 2</h3>
@@ -182,7 +218,7 @@
       <p>Members who are delinquent in the payment of dues for a period of three (3) years will be considered by the Society to assume non-member status.</p>
 
       <p class="article-label">Article VIII</p>
-      <h2>Funding and finances</h2>
+      <h2 id="article-viii-funding-and-finances">Funding and finances</h2>
       <h3>Section 1. Funding</h3>
       <p>The fiscal year shall begin 15 May and shall end on 14 May each year.</p>
       <h3>Section 2</h3>
@@ -195,17 +231,18 @@
       <p>The Society is a nonprofit organization.</p>
 
       <p class="article-label">Article IX</p>
-      <h2>Amendments</h2>
+      <h2 id="article-ix-amendments">Amendments</h2>
       <h3>Section 1</h3>
       <p>Any member may propose amendments to the By-Laws not in conflict with the Constitution. Upon a two-thirds (2/3) majority vote by a quorum of the Members present at an annual or special meeting, they will become binding on the membership.</p>
       <h3>Section 2</h3>
       <p>Amendments to the By-Laws may be made by mailed ballot when the proposals for such amendments are presented by the Board of Governors in conjunction with and as a result of concurrent proposed amendments to the Constitution. Acceptance of the constitutional amendment by membership, as detailed in the Constitution, shall constitute acceptance of the amendment to the By-Laws.</p>
 
       <p class="article-label">Article X</p>
-      <h2>Dissolution</h2>
+      <h2 id="article-x-dissolution">Dissolution</h2>
       <p>The Members shall have no property rights in the assets of the Society; and upon dissolution of the Society, after paying or adequately providing for the debts and obligations of the Society; any remaining assets shall be distributed to the Aerospace Medical Association (AsMA) Foundation as long as The AsMA Foundation is still organized exclusively for one or more exempt purposes within the meaning of section 501(c)(3) of the Internal Revenue Code, or corresponding section of any future federal tax code. If The AsMA Foundation no longer exists, any remaining assets shall be distributed for one or more exempt purposes within the 501(c)(3) of the Internal Revenue Code, or the corresponding section of any future federal tax code, or shall be distributed to the federal government, or to a state or local government for a public purpose. Any such assets not so disposed of shall be disposed of by a Court of Competent Jurisdiction of the county in which the principal office of the Society is then located, exclusively for such purposes or to such organization or organizations, as said Court shall determine, which are organized and operated exclusively for such purposes.</p>
       <p><em>By-Laws last Amended on May 20, 2026.</em></p>
     </article>
+    </div>
   </main>
 
   <footer class="site-footer">

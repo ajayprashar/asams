@@ -22,19 +22,39 @@
         </span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav id="site-nav" class="site-nav" aria-label="Primary">
+            <nav id="site-nav" class="site-nav" aria-label="Primary">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
-        <a href="officers.html">Officers</a>
-        <a href="berry-award.html">Berry Award</a>
-        <a href="membership.html">Membership</a>
-        <a href="minutes.html">Minutes</a>
-        <a href="ethics.html">Ethics</a>
-        <a href="practice-guidelines.html">Guidelines</a>
-        <a href="moc.html">MOC</a>
-        <a href="constitution.html">Constitution</a>
-        <a href="bylaws.html">Bylaws</a>
-        <a href="archive.html">Archive</a>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-about">About</button>
+          <div class="nav-dropdown" id="nav-about">
+          <a href="about.html">About the Society</a>
+          <a href="officers.html">Officers</a>
+          <a href="berry-award.html">Berry Award</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-members">Members</button>
+          <div class="nav-dropdown" id="nav-members">
+          <a href="membership.html">Membership</a>
+          <a href="moc.html">Continuing Certification</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-resources">Resources</button>
+          <div class="nav-dropdown" id="nav-resources">
+          <a href="minutes.html">Minutes</a>
+          <a href="ethics.html">Ethics</a>
+          <a href="practice-guidelines.html">Practice Guidelines</a>
+          <a href="archive.html">Archive</a>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" aria-expanded="false" aria-controls="nav-governance">Governance</button>
+          <div class="nav-dropdown" id="nav-governance">
+          <a href="constitution.html">Constitution</a>
+          <a href="bylaws.html">Bylaws</a>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -54,9 +74,10 @@
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-panel" aria-hidden="true">
-          <img class="logo-mark" src="assets/logo.jpg" alt="">
-          <img class="plane" src="assets/plane.jpg" alt="">
+        <div class="hero-panel">
+          <img class="hero-photo" src="assets/meeting-ballroom.jpg" alt="ASAMS annual scientific meeting venue">
+          <p class="hero-caption">Standards, education, and practice for Aerospace Medicine.</p>
+          <img class="logo-mark" src="assets/logo.jpg" alt="ASAMS seal">
         </div>
       </div>
     </section>
