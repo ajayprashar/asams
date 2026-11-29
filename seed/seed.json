@@ -1,0 +1,199 @@
+{
+	"$schema": "https://emdashcms.com/seed.schema.json",
+	"version": "1",
+	"meta": {
+		"name": "ASAMS",
+		"description": "American Society of Aerospace Medicine Specialists site seed",
+		"author": "ASAMS"
+	},
+	"settings": {
+		"title": "ASAMS",
+		"tagline": "American Society of Aerospace Medicine Specialists — a non-profit constituent of AsMA."
+	},
+	"collections": [
+		{
+			"slug": "posts",
+			"label": "Updates",
+			"labelSingular": "Update",
+			"urlPattern": "/posts/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "featured_image",
+					"label": "Featured Image",
+					"type": "image"
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				},
+				{
+					"slug": "excerpt",
+					"label": "Excerpt",
+					"type": "text"
+				}
+			]
+		},
+		{
+			"slug": "pages",
+			"label": "Pages",
+			"labelSingular": "Page",
+			"urlPattern": "/{slug}",
+			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"fields": [
+				{
+					"slug": "title",
+					"label": "Title",
+					"type": "string",
+					"required": true,
+					"searchable": true
+				},
+				{
+					"slug": "content",
+					"label": "Content",
+					"type": "portableText",
+					"searchable": true
+				}
+			]
+		}
+	],
+	"taxonomies": [
+		{
+			"name": "category",
+			"label": "Categories",
+			"labelSingular": "Category",
+			"hierarchical": true,
+			"collections": ["posts"],
+			"terms": [
+				{
+					"slug": "society",
+					"label": "Society"
+				},
+				{
+					"slug": "meetings",
+					"label": "Meetings"
+				}
+			]
+		},
+		{
+			"name": "tag",
+			"label": "Tags",
+			"labelSingular": "Tag",
+			"hierarchical": false,
+			"collections": ["posts"],
+			"terms": [
+				{
+					"slug": "announcement",
+					"label": "Announcement"
+				},
+				{
+					"slug": "governance",
+					"label": "Governance"
+				}
+			]
+		}
+	],
+	"menus": [
+		{
+			"name": "primary",
+			"label": "Primary Navigation",
+			"items": [
+				{ "type": "custom", "label": "Home", "url": "/" },
+				{ "type": "custom", "label": "About", "url": "/about" },
+				{ "type": "custom", "label": "Membership", "url": "/membership" },
+				{ "type": "custom", "label": "Updates", "url": "/posts" },
+				{ "type": "custom", "label": "Constitution", "url": "/constitution" }
+			]
+		}
+	],
+	"widgetAreas": [
+		{
+			"name": "sidebar",
+			"label": "Sidebar",
+			"description": "Optional sidebar for update archives",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Search"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Categories"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Recent Updates",
+					"props": { "count": 5 }
+				}
+			]
+		}
+	],
+	"content": {
+		"pages": [],
+		"posts": [
+			{
+				"id": "welcome",
+				"slug": "welcome-to-the-new-asams-site",
+				"status": "published",
+				"data": {
+					"title": "Welcome to the new ASAMS site",
+					"excerpt": "ASAMS has moved to Astro + EmDash on Cloudflare for a cleaner public site and a CMS foundation for future membership features.",
+					"content": [
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "The public ASAMS site now runs on Astro with EmDash CMS, deployed for Cloudflare Workers (D1 + R2). Core society pages, documents, and the institutional design remain in place.",
+									"_key": "k1"
+								}
+							],
+							"_key": "k0"
+						},
+						{
+							"_type": "block",
+							"style": "h2",
+							"children": [
+								{
+									"_type": "span",
+									"text": "What this enables",
+									"_key": "k3"
+								}
+							],
+							"_key": "k2"
+						},
+						{
+							"_type": "block",
+							"style": "normal",
+							"children": [
+								{
+									"_type": "span",
+									"text": "Editors can publish updates from the EmDash admin. Later phases can add authenticated membership areas without rebuilding the public site from scratch.",
+									"_key": "k5"
+								}
+							],
+							"_key": "k4"
+						}
+					]
+				},
+				"taxonomies": {
+					"category": ["society"],
+					"tag": ["announcement"]
+				}
+			}
+		]
+	}
+}

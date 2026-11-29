@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import pageHtml from "../content/pages/archive.html?raw";
+
+const title = "Archive";
+const description = null;
+---
+
+<Base title={title} description={description} currentPath="/archive">
+  <Fragment set:html={pageHtml} />
+</Base>

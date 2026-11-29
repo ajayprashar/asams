@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import pageHtml from "../content/pages/moc.html?raw";
+
+const title = "MOC / Continuing Certification";
+const description = null;
+---
+
+<Base title={title} description={description} currentPath="/moc">
+  <Fragment set:html={pageHtml} />
+</Base>

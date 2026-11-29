@@ -1,37 +1,95 @@
-# ASAMS website
+﻿# ASAMS website
 
-Modern static rebuild of [asams.org](https://www.asams.org/) for the American Society of Aerospace Medicine Specialists.
+American Society of Aerospace Medicine Specialists — public site and CMS foundation for [asams.org](https://www.asams.org/).
 
-Phase 1 informational site — content migrated from the live Xara site, redesigned for GitHub + Cloudflare Pages.
+Built with **Astro + EmDash** on **Cloudflare Workers** (D1 database, R2 media).
 
-## Design note
+## Architecture
 
-The current visual direction was influenced by [kovalseo.com](https://kovalseo.com/), adapted into a more document-friendly and institutionally appropriate style for ASAMS.
+| Layer | Role |
+| --- | --- |
+| Astro pages (`src/pages`) | Public routes, institutional content, updates |
+| EmDash CMS (`/_emdash/admin`) | Editable updates/pages, media, menus, schema |
+| Cloudflare Workers | Runtime |
+| D1 | CMS database |
+| R2 | Media storage |
 
-## Local preview
+Phase 1 keeps the public informational site. Phase 2 can add membership features on the same stack.
+
+## Design
+
+Monochrome, document-first editorial style (influenced by [kovalseo.com](https://kovalseo.com/)), adapted for institutional ASAMS content: Manrope, paper background, strong rules, grayscale meeting photography.
+
+## Local development
 
 ```powershell
-cd public
-python -m http.server 8080
+npm install
+npm run dev
 ```
 
-Visit `http://localhost:8080`.
+- Site: http://localhost:4321
+- Admin: http://localhost:4321/_emdash/admin
 
-## Cloudflare Pages
+On first admin visit, EmDash runs migrations and applies `seed/seed.json`.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
-| Build command | *(leave blank)* |
-| Build output directory | `public` |
+Copy `.env.example` to `.env` if you need a fresh encryption key (a key is already created locally during scaffolding).
 
-## Documents
+## Deploy (Cloudflare)
 
-Mirrored locally under `public/docs/` (ethics panels/guidelines, past presidents, historical meetings, AOCOPM OCC PDF).
+```powershell
+npx wrangler login
+npm run deploy
+```
 
-`asams.org/secure/` minutes and archive PDFs require Basic Auth (HTTP 401) and still link to the legacy host until Robert supplies local copies. See `public/docs/README.md`.
+`wrangler.jsonc` provisions the `asams` D1 database and `asams-media` R2 bucket on first deploy.
 
 ## Site map
 
-Home, About, Officers, Berry Award, Membership, Minutes, Ethics, Guidelines, MOC, Constitution, Bylaws, Archive.
+| Route | Source |
+| --- | --- |
+| `/` | Homepage |
+| `/about`, `/officers`, `/berry-award` | Society |
+| `/membership`, `/moc` | Members |
+| `/minutes`, `/ethics`, `/practice-guidelines`, `/archive` | Resources |
+| `/constitution`, `/bylaws` | Governance |
+| `/posts`, `/posts/:slug` | CMS updates |
+| `/category/:slug`, `/tag/:slug` | Update taxonomies |
+| `/:slug` | Additional CMS pages |
+
+## Documents
+
+Mirrored under `public/docs/` (ethics panels/guidelines, past presidents, historical meetings, AOCOPM OCC PDF).
+
+`asams.org/secure/` minutes and archive PDFs require Basic Auth (HTTP 401) and still link to the legacy host until local copies are supplied. See `public/docs/README.md`.
+
+## Backup / rollback
+
+Before this migration:
+
+- Branch: `backup/static-html-2026-11-29`
+- Tag: `static-pre-emdash-2026-11-29`
+
+Restore the previous static site with:
+
+```powershell
+git checkout static-pre-emdash-2026-11-29
+```
+
+## Project layout
+
+```
+src/
+  components/     Header, footer
+  content/pages/  HTML partials for institutional pages
+  layouts/        Base.astro (EmDash + ASAMS chrome)
+  pages/          Astro routes
+  styles/         global.css (design system)
+  worker.ts       Cloudflare Worker entry
+public/           Static assets + docs PDFs
+seed/seed.json    EmDash schema + starter update
+```
+
+## Agent notes
+
+See `AGENTS.md` for EmDash-specific commands and conventions.
+See `MIGRATION.md` for the static → EmDash switch details.

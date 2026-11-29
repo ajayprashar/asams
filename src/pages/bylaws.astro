@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import pageHtml from "../content/pages/bylaws.html?raw";
+
+const title = "Bylaws";
+const description = null;
+---
+
+<Base title={title} description={description} currentPath="/bylaws">
+  <Fragment set:html={pageHtml} />
+</Base>

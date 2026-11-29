@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import pageHtml from "../content/pages/home.html?raw";
+
+const title = "ASAMS";
+const description = "ASAMS is a non-profit constituent of AsMA representing Aerospace Medicine specialists in the United States.";
+---
+
+<Base title={title} description={description} currentPath="/">
+  <Fragment set:html={pageHtml} />
+</Base>

@@ -1,0 +1,163 @@
+---
+interface Props {
+	currentPath?: string;
+}
+
+const { currentPath = "/" } = Astro.props;
+
+const isActive = (path: string) =>
+	currentPath === path || currentPath.startsWith(`${path}/`);
+
+const aboutActive = ["/about", "/officers", "/berry-award"].some(isActive);
+const membersActive = ["/membership", "/moc"].some(isActive);
+const resourcesActive = [
+	"/minutes",
+	"/ethics",
+	"/practice-guidelines",
+	"/archive",
+	"/posts",
+].some(isActive);
+const governanceActive = ["/constitution", "/bylaws"].some(isActive);
+---
+
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="nav-wrap">
+		<a class="brand" href="/">
+			<img src="/assets/logo.jpg" alt="ASAMS seal" />
+			<span class="brand-text">
+				<strong>ASAMS</strong>
+				<span>American Society of Aerospace Medicine Specialists</span>
+			</span>
+		</a>
+		<button
+			class="nav-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="site-nav"
+		>
+			Menu
+		</button>
+		<nav id="site-nav" class="site-nav" aria-label="Primary">
+			<a href="/" aria-current={currentPath === "/" ? "page" : undefined}>
+				Home
+			</a>
+
+			<div class:list={["nav-group", { "is-active": aboutActive }]}>
+				<button type="button" aria-expanded="false" aria-controls="nav-about">
+					About
+				</button>
+				<div class="nav-dropdown" id="nav-about">
+					<a
+						href="/about"
+						aria-current={isActive("/about") ? "page" : undefined}
+					>
+						About the Society
+					</a>
+					<a
+						href="/officers"
+						aria-current={isActive("/officers") ? "page" : undefined}
+					>
+						Officers
+					</a>
+					<a
+						href="/berry-award"
+						aria-current={isActive("/berry-award") ? "page" : undefined}
+					>
+						Berry Award
+					</a>
+				</div>
+			</div>
+
+			<div class:list={["nav-group", { "is-active": membersActive }]}>
+				<button
+					type="button"
+					aria-expanded="false"
+					aria-controls="nav-members"
+				>
+					Members
+				</button>
+				<div class="nav-dropdown" id="nav-members">
+					<a
+						href="/membership"
+						aria-current={isActive("/membership") ? "page" : undefined}
+					>
+						Membership
+					</a>
+					<a
+						href="/moc"
+						aria-current={isActive("/moc") ? "page" : undefined}
+					>
+						Continuing Certification
+					</a>
+				</div>
+			</div>
+
+			<div class:list={["nav-group", { "is-active": resourcesActive }]}>
+				<button
+					type="button"
+					aria-expanded="false"
+					aria-controls="nav-resources"
+				>
+					Resources
+				</button>
+				<div class="nav-dropdown" id="nav-resources">
+					<a
+						href="/minutes"
+						aria-current={isActive("/minutes") ? "page" : undefined}
+					>
+						Minutes
+					</a>
+					<a
+						href="/ethics"
+						aria-current={isActive("/ethics") ? "page" : undefined}
+					>
+						Ethics
+					</a>
+					<a
+						href="/practice-guidelines"
+						aria-current={isActive("/practice-guidelines") ? "page" : undefined}
+					>
+						Practice Guidelines
+					</a>
+					<a
+						href="/archive"
+						aria-current={isActive("/archive") ? "page" : undefined}
+					>
+						Archive
+					</a>
+					<a
+						href="/posts"
+						aria-current={isActive("/posts") ? "page" : undefined}
+					>
+						Updates
+					</a>
+				</div>
+			</div>
+
+			<div class:list={["nav-group", { "is-active": governanceActive }]}>
+				<button
+					type="button"
+					aria-expanded="false"
+					aria-controls="nav-governance"
+				>
+					Governance
+				</button>
+				<div class="nav-dropdown" id="nav-governance">
+					<a
+						href="/constitution"
+						aria-current={isActive("/constitution") ? "page" : undefined}
+					>
+						Constitution
+					</a>
+					<a
+						href="/bylaws"
+						aria-current={isActive("/bylaws") ? "page" : undefined}
+					>
+						Bylaws
+					</a>
+				</div>
+			</div>
+		</nav>
+	</div>
+</header>

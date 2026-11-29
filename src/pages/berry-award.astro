@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import pageHtml from "../content/pages/berry-award.html?raw";
+
+const title = "Charles A. Berry Memorial Scholarship";
+const description = null;
+---
+
+<Base title={title} description={description} currentPath="/berry-award">
+  <Fragment set:html={pageHtml} />
+</Base>
