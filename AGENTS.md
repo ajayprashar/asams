@@ -21,13 +21,21 @@ Wrangler login was completed on this machine on 2026-11-29. `cf auth login` is s
 
 | File | Purpose |
 | --- | --- |
-| `astro.config.mjs` | Astro + EmDash + Cloudflare D1/R2 |
-| `wrangler.jsonc` | Worker name, D1, R2, Durable Objects |
+| `astro.config.mjs` | Astro + EmDash + D1/R2; `authProviders: []`; Resend plugin |
+| `wrangler.jsonc` | Worker name, D1, R2, KV, Durable Objects |
 | `seed/seed.json` | Collections, taxonomies, menus, starter update |
 | `src/layouts/Base.astro` | ASAMS chrome + EmDash head/body hooks |
 | `src/styles/global.css` | Design system |
 | `src/content/pages/*.html` | Institutional page bodies |
 | `src/pages/*.astro` | Public routes |
+| `docs/ARCHITECTURE.md` | Live config, bindings, secrets, production cutover |
+| `docs/AUTH.md` | Invite-only + Resend runbook |
+
+## Auth (active)
+
+- Invite-only; **no OAuth**. Magic link via Resend (`onboarding@resend.dev` until a domain is verified).
+- Deploy with `$env:RESEND_API_KEY` set so `emdash-resend` is bundled; also `wrangler secret put RESEND_API_KEY`.
+- Admin email: `ajay@aprashar.com`. Members: invite as **Subscriber+**; gate `/members/*` with `isMember()`.
 
 ## Rules
 
@@ -38,7 +46,7 @@ Wrangler login was completed on this machine on 2026-11-29. `cf auth login` is s
 - Image fields are objects; render with `<Image image={...} />` from `emdash/ui`.
 - Do not commit `.env` or Wrangler secrets.
 - This project has `wrangler.jsonc`, so use Wrangler for `dev` / `build` / `deploy`. Prefer `cf` for Cloudflare API/resource tasks (DNS, zones, account) unless migrating to `cloudflare.config.ts`.
-- Phase 2 member gates use `Astro.locals.user` (EmDash session). Keep `/members/*` behind `isMember()`; invite members as EmDash **Subscriber** or higher.
+- Do not re-add Google/OAuth unless explicitly requested; keep invite-only + Resend.
 
 ## Skills
 

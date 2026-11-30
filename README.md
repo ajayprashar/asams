@@ -10,11 +10,16 @@ Built with **Astro + EmDash** on **Cloudflare Workers** (D1 database, R2 media).
 | --- | --- |
 | Astro pages (`src/pages`) | Public routes, institutional content, updates |
 | EmDash CMS (`/_emdash/admin`) | Editable updates/pages, media, menus, schema |
-| Cloudflare Workers | Runtime |
-| D1 | CMS database |
-| R2 | Media storage |
+| Cloudflare Workers | Runtime (`asams` Worker) |
+| D1 `asams` | CMS database |
+| R2 `asams-media` | Media storage |
+| KV `asams-session` | Sessions |
+| Resend (`emdash-resend`) | Invite + magic-link email (invite-only auth) |
 
-Phase 1 is the public informational site. **Phase 2** adds member login (EmDash Subscribers) and a gated member portal.
+**Phase 1:** public informational site. **Phase 2:** invite-only member login (Subscriber+) and `/members` portal — no OAuth.
+
+Full binding IDs, secrets, and production cutover checklist: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).  
+Auth runbook: [`docs/AUTH.md`](docs/AUTH.md).
 
 ## Design
 
@@ -63,18 +68,24 @@ cf auth whoami
 
 ```powershell
 npx wrangler login   # once per machine / when token expires
+
+# Required every deploy that must keep magic-link email working:
+$env:RESEND_API_KEY = "re_..."   # same value as Worker secret
 npm run deploy
 ```
 
 **Live Worker:** https://asams.aprashar.workers.dev  
 
-`wrangler.jsonc` binds D1 `asams`, R2 `asams-media`, and KV `SESSION` (`asams-session`). After first deploy, set the EmDash encryption secret (from local `.env`, never commit it):
+`wrangler.jsonc` binds D1 `asams`, R2 `asams-media`, and KV `SESSION` (`asams-session`). Worker secrets (never commit):
 
 ```powershell
 npx wrangler secret put EMDASH_ENCRYPTION_KEY
+npx wrangler secret put EMDASH_SITE_URL          # https://asams.aprashar.workers.dev
+npx wrangler secret put RESEND_API_KEY
 ```
 
-Admin setup: https://asams.aprashar.workers.dev/_emdash/admin
+Admin: https://asams.aprashar.workers.dev/_emdash/admin  
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for resource IDs and a full reproduce checklist.
 
 ### EmDash D1 migrations
 
@@ -106,12 +117,15 @@ Non-interactive apply also needs `--expected-target-fingerprint` from `--status`
 
 ### Member access (Phase 2)
 
-1. In EmDash admin → **Users**, invite the member and choose role **Subscriber** (or higher).
-2. They open **Members → Member login** (or `/members/login`), complete the passkey / invite flow.
-3. After sign-in, open **Member portal** (`/members`) for documents and tools.
-4. Sign out from the portal (POST `/api/members/logout`).
+Invite-only — no Google/OAuth. See [`docs/AUTH.md`](docs/AUTH.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-Editors already signed into admin are already members for portal gates (role ≥ Subscriber).
+1. Deploy with `RESEND_API_KEY` in the shell (and as a Worker secret); From defaults to `onboarding@resend.dev`.
+2. Admin → **Plugins** → enable `emdash-resend` → **Settings → Email** → select it → Send Test.
+3. **Users** → invite as **Subscriber** (or higher).
+4. Invitee finishes with **email magic link** or a **passkey**.
+5. **Members → Member login** → `/members`.
+
+Admin email in use: `ajay@aprashar.com`. Editors already in admin already pass the portal gate (role ≥ Subscriber).
 
 ## Documents
 
@@ -146,7 +160,11 @@ public/           Static assets + docs PDFs
 seed/seed.json    EmDash schema + starter update
 ```
 
-## Agent notes
+## Docs
 
-See `AGENTS.md` for EmDash-specific commands and conventions.
-See `MIGRATION.md` for the static → EmDash switch details.
+| Doc | Contents |
+| --- | --- |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Live bindings, secrets, auth/email config, reproduce + production cutover |
+| [`docs/AUTH.md`](docs/AUTH.md) | Invite-only + Resend runbook and pitfalls |
+| [`AGENTS.md`](AGENTS.md) | EmDash agent conventions |
+| [`MIGRATION.md`](MIGRATION.md) | Static → EmDash switch history |

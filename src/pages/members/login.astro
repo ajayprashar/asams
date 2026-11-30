@@ -13,10 +13,11 @@ if (isMember(user)) {
 	return Astro.redirect("/members");
 }
 
-// EmDash owns the passkey / invite login UI.
+// EmDash owns the login UI (invite + magic link / passkey; no OAuth).
 return Astro.redirect(memberLoginHref(returnTo));
 ---
 
+{/* Unreachable: redirect above. Kept for typecheck clarity. */}
 <Base title="Member login" currentPath="/members/login">
 	<header class="page-hero">
 		<p class="eyebrow">Members</p>
