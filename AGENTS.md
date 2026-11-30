@@ -33,7 +33,7 @@ Wrangler login was completed on this machine on 2026-11-29. `cf auth login` is s
 
 ## Auth (active)
 
-- Invite-only; **no OAuth**. Magic link via Resend (`onboarding@resend.dev` until a domain is verified).
+- Invite-only; **no OAuth**. Magic link via Resend; From `noreply@talleyroad.org` (domain verified 2026-11-30).
 - Deploy with `$env:RESEND_API_KEY` set so `emdash-resend` is bundled; also `wrangler secret put RESEND_API_KEY`.
 - Admin email: `ajay@aprashar.com`. Members: invite as **Subscriber+**; gate `/members/*` with `isMember()`.
 

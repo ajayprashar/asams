@@ -19,8 +19,8 @@ if (process.env.RESEND_API_KEY) {
 		resendEmail({
 			apiKey: process.env.RESEND_API_KEY,
 			from: {
-				// Unverified Resend accounts must use onboarding@resend.dev
-				email: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+				// Verified sending domain: talleyroad.org (Resend + Cloudflare DNS)
+				email: process.env.RESEND_FROM_EMAIL || "noreply@talleyroad.org",
 				name: process.env.RESEND_FROM_NAME || "ASAMS",
 			},
 			replyTo: process.env.RESEND_REPLY_TO || "ajay@aprashar.com",

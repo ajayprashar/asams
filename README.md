@@ -119,7 +119,7 @@ Non-interactive apply also needs `--expected-target-fingerprint` from `--status`
 
 Invite-only — no Google/OAuth. See [`docs/AUTH.md`](docs/AUTH.md) and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-1. Deploy with `RESEND_API_KEY` in the shell (and as a Worker secret); From defaults to `onboarding@resend.dev`.
+1. Deploy with `RESEND_API_KEY` in the shell (and as a Worker secret); From defaults to `noreply@talleyroad.org` (Resend domain verified).
 2. Admin → **Plugins** → enable `emdash-resend` → **Settings → Email** → select it → Send Test.
 3. **Users** → invite as **Subscriber** (or higher).
 4. Invitee finishes with **email magic link** or a **passkey**.

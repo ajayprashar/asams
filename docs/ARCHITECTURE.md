@@ -2,9 +2,11 @@
 
 Reproduce this stack for a new environment (staging Worker today → custom-domain production later).
 
-**Live Worker (2026-11-29):** https://asams.aprashar.workers.dev  
+**Live Worker (2026-11-30):** https://asams.aprashar.workers.dev  
+**Custom domain:** https://dev.talleyroad.org  
 **EmDash admin:** https://asams.aprashar.workers.dev/_emdash/admin  
 **Member portal:** https://asams.aprashar.workers.dev/members  
+**Mail From:** `ASAMS <noreply@talleyroad.org>` (Resend domain verified)  
 
 ## Diagrams
 
@@ -125,12 +127,13 @@ Full runbook: [`AUTH.md`](./AUTH.md).
 | Sign-in methods | Email magic link (Resend) or passkey |
 | Resend plugin | `emdash-resend` (must be enabled under **Plugins**) |
 | Email provider in admin | **Settings → Email** → `emdash-resend` |
-| From address (unverified domain) | `onboarding@resend.dev` |
+| Sending domain | **`talleyroad.org`** (verified in Resend 2026-11-30 via Cloudflare Auto configure) |
+| From address | `noreply@talleyroad.org` |
 | From display name | `ASAMS` |
 | Reply-To | `ajay@aprashar.com` |
-| Test/send recipient (Resend free) | Must be the Resend account email until a domain is verified |
+| DNS (Cloudflare, DNS only) | CNAME `send` → `send.forge.rmta.net`; CNAME `rsend` → `rsend.forge.rmta.net`; TXT `resend._domainkey` (DKIM) |
 
-**Do not use Google/GitHub/Microsoft OAuth** for this deployment unless you deliberately re-add a provider and secrets.
+**Do not use Google/GitHub/Microsoft OAuth** for this deployment unless you deliberately re-add a provider and secrets. Full Resend domain steps: [`AUTH.md`](./AUTH.md).
 
 ## Worker secrets (required)
 
@@ -146,7 +149,7 @@ Optional build-time env (not secrets, but used by `astro.config.mjs`):
 
 | Env | Default if unset |
 | --- | --- |
-| `RESEND_FROM_EMAIL` | `onboarding@resend.dev` |
+| `RESEND_FROM_EMAIL` | `noreply@talleyroad.org` |
 | `RESEND_FROM_NAME` | `ASAMS` |
 | `RESEND_REPLY_TO` | `ajay@aprashar.com` |
 
@@ -195,8 +198,8 @@ Rotate Resend keys after accidental exposure (terminal history, chat, committed 
 
 6. **Activate email in EmDash UI**
    - **Plugins** → enable `emdash-resend`.
-   - **Settings → Email** → provider `emdash-resend` → Save → **Send Test** to the admin email.
-   - Confirmed working with From `ASAMS <onboarding@resend.dev>`.
+   - **Settings → Email** → provider `emdash-resend` → Save → **Send Test**.
+   - Confirmed: From `ASAMS <noreply@talleyroad.org>` after domain verify.
 
 7. **Members**
    - **Users** → invite as **Subscriber** (or higher).
@@ -205,20 +208,20 @@ Rotate Resend keys after accidental exposure (terminal history, chat, committed 
 
 ## Production cutover (custom domain, e.g. asams.org)
 
-When leaving `*.workers.dev`:
+When leaving `*.workers.dev` / demo domain:
 
-1. Attach custom domain to Worker `asams` in Cloudflare.
-2. Set `EMDASH_SITE_URL` (secret + build env) to `https://asams.org` (or final URL).
-3. In Resend: **add and verify** the sending domain (DNS). Change From from `onboarding@resend.dev` to e.g. `noreply@asams.org` or `cms@mail.asams.org` via `RESEND_FROM_EMAIL` and redeploy.
-4. After domain verify, magic links can go to any member email (not only the Resend account mailbox).
-5. Redeploy with `RESEND_API_KEY` in the shell.
-6. Smoke-test: admin magic link, member invite, `/members`.
+1. Attach custom domain to Worker `asams` in Cloudflare (same pattern as `dev.talleyroad.org`).
+2. Set `EMDASH_SITE_URL` (secret + build env) to the public HTTPS origin.
+3. Sending mail already works via verified **`talleyroad.org`**. For a society From address on another domain, verify that domain in Resend the same way (Auto configure on Cloudflare), then set `RESEND_FROM_EMAIL` and redeploy.
+4. Redeploy with `RESEND_API_KEY` in the shell.
+5. Smoke-test: admin magic link, invite to a non-admin mailbox, `/members`.
 
 ## What not to reintroduce
 
 - Google / GitHub / Microsoft OAuth secrets or `authProviders` entries (removed by design).
-- `beth.t@example.com` as From — Resend rejects it; use `onboarding@resend.dev` until a domain is verified.
+- `beth.t@example.com` or long-term `onboarding@resend.dev` as From once a real domain is verified.
 - Deploying without `RESEND_API_KEY` in the build environment (silently drops the email plugin).
+- Cloudflare **Proxied** (orange cloud) on Resend CNAMEs — keep **DNS only**.
 
 ## Related docs
 

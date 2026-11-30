@@ -1,6 +1,6 @@
 # ASAMS authentication (invite-only + Resend)
 
-**Status (2026-11-29):** Working on https://asams.aprashar.workers.dev  
+**Status (2026-11-30):** Working on https://asams.aprashar.workers.dev and https://dev.talleyroad.org  
 Architecture + resource IDs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Model
@@ -12,6 +12,9 @@ Architecture + resource IDs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 | Admin email | `ajay@aprashar.com` |
 | Sign-in | **Email magic link** (Resend) or **passkey** |
 | Members | EmDash role ≥ **Subscriber**; portal at `/members` |
+| Sending domain | **`talleyroad.org`** (verified in Resend via Cloudflare DNS) |
+| From | `ASAMS <noreply@talleyroad.org>` |
+| Reply-To | `ajay@aprashar.com` |
 
 No Google / GitHub / Microsoft. Opening `/_emdash/admin/login` without an invite cannot create a new account.
 
@@ -21,14 +24,14 @@ No Google / GitHub / Microsoft. Opening `/_emdash/admin/login` without an invite
 
 1. https://asams.aprashar.workers.dev/_emdash/admin/login  
 2. **Sign in with email link** → enter `ajay@aprashar.com`  
-3. Open the link from the inbox (From: `ASAMS <onboarding@resend.dev>`)
+3. Open the link from the inbox (From: `ASAMS <noreply@talleyroad.org>`)
 
 Passkeys work if registered under **Settings → Security**.
 
 ### Invite a member
 
-1. Admin → **Users** → invite (role **Subscriber** for portal access).  
-2. EmDash emails the invite when Resend is active, **or** copy the invite link and send it yourself.  
+1. Admin → **Users** → invite (role **Subscriber** for portal access; use Admin only when intended).  
+2. EmDash emails the invite via Resend to any address (domain verified).  
 3. Invitee finishes with magic link or passkey.  
 4. They open https://asams.aprashar.workers.dev/members  
 
@@ -37,26 +40,45 @@ Passkeys work if registered under **Settings → Security**.
 - Nav: **Members → Member login** → EmDash login → `/members`  
 - Gated by `src/utils/auth.ts` (`isMember()`).
 
-## Resend (required)
+## Resend setup (what we did)
 
-### Resend account
+### Account + API key
 
-1. Sign up at [resend.com](https://resend.com/) with **`ajay@aprashar.com`** (GitHub login is fine if that is the primary email).  
-2. **API Keys → Create** → copy `re_…`.  
-3. Until a custom domain is verified in Resend:
-   - **From** must be `onboarding@resend.dev` (not `beth.t@example.com` — that returns 403).  
-   - You can only send to the Resend account email (`ajay@aprashar.com`).
+1. Signed up at [resend.com](https://resend.com/) with **`ajay@aprashar.com`**.  
+2. Created API key (`re_…`) — **send-only** keys cannot manage domains via API.  
+3. `npx wrangler secret put RESEND_API_KEY` (secret **name** must be `RESEND_API_KEY`, not the key string).
+
+### Verified sending domain `talleyroad.org` (2026-11-30)
+
+Before domain verify, Resend testing mode could only email `ajay@aprashar.com`. Invites to other addresses (e.g. Live.com) failed with “Failed to create invite.”
+
+Steps completed:
+
+1. Resend → **Domains** → **Add Domain** → `talleyroad.org` (region us-east-1; return-path `send`; tracking subdomain `links`; tracking off).  
+2. Chose **Auto configure** → Cloudflare → **Authorize** DNS records for `talleyroad.org`.  
+3. Records added (DNS only, not proxied):
+
+| Type | Name | Content |
+| --- | --- | --- |
+| CNAME | `send` | `send.forge.rmta.net` |
+| CNAME | `rsend` | `rsend.forge.rmta.net` |
+| TXT | `resend._domainkey` | DKIM public key (`p=MIGf…`) |
+
+4. Optional recommended: TXT `_dmarc` = `v=DMARC1; p=none;` (add later if desired).  
+5. Resend status → **Verified**.  
+6. App From default set to `noreply@talleyroad.org` and redeployed with `RESEND_API_KEY` in the build env.
 
 ### Worker secret + deploy
 
-`RESEND_API_KEY` must exist as a Worker secret **and** in the shell during `astro build` (the plugin is registered only if the env var is present at build time; the key is embedded in the Worker bundle).
+`RESEND_API_KEY` must exist as a Worker secret **and** in the shell during `astro build`.
 
 ```powershell
 npx wrangler secret put RESEND_API_KEY
 # paste re_... when prompted
 
 $env:RESEND_API_KEY = "re_..."   # same key — required for this deploy
-$env:RESEND_FROM_EMAIL = "onboarding@resend.dev"   # optional; this is the default
+# optional override:
+# $env:RESEND_FROM_EMAIL = "noreply@talleyroad.org"
 npm run deploy
 ```
 
@@ -70,12 +92,10 @@ npx wrangler secret put EMDASH_SITE_URL
 
 ### EmDash UI (one-time per environment)
 
-1. **Plugins** → enable **emdash-resend** (toggle on).  
+1. **Plugins** → enable **emdash-resend**.  
 2. **Settings → Email** → provider **emdash-resend** → **Save Settings**.  
-3. **Send Test** to `ajay@aprashar.com`.  
-4. Expect subject like “Test email from ASAMS” from `ASAMS <onboarding@resend.dev>`.
-
-Confirmed working after switching From to `onboarding@resend.dev`.
+3. **Send Test** (any recipient now that the domain is verified).  
+4. Expect From: `ASAMS <noreply@talleyroad.org>`.
 
 ## Config reference (`astro.config.mjs`)
 
@@ -86,7 +106,7 @@ plugins: [
   resendEmail({
     apiKey: process.env.RESEND_API_KEY,
     from: {
-      email: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+      email: process.env.RESEND_FROM_EMAIL || "noreply@talleyroad.org",
       name: process.env.RESEND_FROM_NAME || "ASAMS",
     },
     replyTo: process.env.RESEND_REPLY_TO || "ajay@aprashar.com",
@@ -96,21 +116,15 @@ plugins: [
 
 Local template: `.env.example`.
 
-## Production (custom domain)
+## Production (e.g. asams.org)
 
-1. Verify sending domain in Resend (DNS).  
-2. Set `RESEND_FROM_EMAIL` to an address on that domain (e.g. `noreply@asams.org`).  
-3. Set `EMDASH_SITE_URL` to the public HTTPS origin.  
-4. Redeploy with `RESEND_API_KEY` in the shell.  
-5. Retest magic link + invite to a non-account mailbox.
+Same pattern: verify the production domain in Resend (Cloudflare Auto configure or manual DNS), set `RESEND_FROM_EMAIL` / `EMDASH_SITE_URL`, redeploy with `RESEND_API_KEY` in the shell.
 
 ## Lockout recovery
 
-If email breaks and you have no passkey:
-
-1. Fix Resend (From address, API key, rebuild with key in env).  
-2. Or temporarily restore an OAuth provider (not preferred).  
-3. Or adjust the admin `users.email` in remote D1 to an address you can receive on, then fix email delivery.
+1. Fix Resend / From / rebuild with key in env.  
+2. Or use a registered passkey.  
+3. Or adjust admin `users.email` in remote D1 if needed:
 
 ```powershell
 npx wrangler d1 execute asams --remote --command "SELECT id, email, role FROM users;"
@@ -120,8 +134,9 @@ npx wrangler d1 execute asams --remote --command "SELECT id, email, role FROM us
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| `invalid_client` (Google) | Wrong Client ID pasted | N/A — Google removed |
+| `invalid_client` (Google) | Wrong Client ID | N/A — Google removed |
 | Self-signup not allowed | New email ≠ existing user, no invite | Invite or match admin email |
-| Email not configured | No Resend plugin in build / not selected | Build with `RESEND_API_KEY`; Plugins + Settings → Email |
-| Test email 403 / failed | From `beth.t@example.com` | Use `onboarding@resend.dev` |
+| Email not configured | No Resend in build / not selected | Build with `RESEND_API_KEY`; Plugins + Settings → Email |
+| Test email 403 | From `beth.t@example.com` | Was `onboarding@resend.dev`; now use `@talleyroad.org` |
+| Invite to non-account email failed | Resend testing mode | Verify `talleyroad.org` (done) |
 | `wrangler secret put re_…` | Used key as **secret name** | `secret put RESEND_API_KEY`, value = key |
