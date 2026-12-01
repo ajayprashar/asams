@@ -223,6 +223,15 @@ When leaving `*.workers.dev` / demo domain:
 - Deploying without `RESEND_API_KEY` in the build environment (silently drops the email plugin).
 - Cloudflare **Proxied** (orange cloud) on Resend CNAMEs — keep **DNS only**.
 
+## Theme backup (aerospace atmosphere, 2026-12-01)
+
+Small visual/copy pass: cooler altitude paper, horizon rule, hero sky wash, specialty definition on the home lead.  
+Rollback point: git branch `backup/theme-pre-aerospace-2026-12-01` (same commit as pre-change `main`).
+
+```powershell
+git checkout backup/theme-pre-aerospace-2026-12-01 -- src/styles/global.css src/content/pages/home.html
+```
+
 ## Related docs
 
 - [`AUTH.md`](./AUTH.md) — day-to-day auth / invite / Resend runbook  
