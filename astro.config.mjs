@@ -13,7 +13,8 @@ const siteUrl =
 const plugins = [];
 
 // Invite-only auth: magic links + invite email via Resend. No OAuth providers.
-// RESEND_API_KEY must be present at build time (and as a Worker secret).
+// RESEND_API_KEY must be present at *build* time (plugin is bundled then) and as a
+// Worker secret. A deploy without the build env drops email entirely.
 if (process.env.RESEND_API_KEY) {
 	plugins.push(
 		resendEmail({
@@ -25,6 +26,10 @@ if (process.env.RESEND_API_KEY) {
 			},
 			replyTo: process.env.RESEND_REPLY_TO || "ajay@aprashar.com",
 		}),
+	);
+} else if (process.env.CF_PAGES || process.env.CI || process.argv.includes("build")) {
+	console.warn(
+		"[asams] RESEND_API_KEY missing at build — emdash-resend will NOT be bundled; magic links will fail until redeployed with the key in the shell.",
 	);
 }
 
