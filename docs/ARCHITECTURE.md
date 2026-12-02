@@ -2,11 +2,12 @@
 
 Reproduce this stack for a new environment (staging Worker today → custom-domain production later).
 
-**Live Worker (2026-11-30):** https://asams.aprashar.workers.dev  
-**Custom domain:** https://dev.talleyroad.org  
-**EmDash admin:** https://asams.aprashar.workers.dev/_emdash/admin  
-**Member portal:** https://asams.aprashar.workers.dev/members  
+**Canonical public origin (2026-12-02):** https://dev.talleyroad.org  
+**Worker default hostname:** https://asams.aprashar.workers.dev (same Worker)  
+**EmDash admin:** https://dev.talleyroad.org/_emdash/admin  
+**Member portal:** https://dev.talleyroad.org/members  
 **Mail From:** `ASAMS <noreply@talleyroad.org>` (Resend domain verified)  
+**`EMDASH_SITE_URL` secret + build env:** `https://dev.talleyroad.org`  
 
 ## Diagrams
 
@@ -142,7 +143,7 @@ Set with `npx wrangler secret put <NAME>` (never commit values):
 | Secret | Purpose |
 | --- | --- |
 | `EMDASH_ENCRYPTION_KEY` | EmDash crypto (same idea as local `.env`) |
-| `EMDASH_SITE_URL` | Public origin, e.g. `https://asams.aprashar.workers.dev` |
+| `EMDASH_SITE_URL` | Public origin: `https://dev.talleyroad.org` |
 | `RESEND_API_KEY` | Resend API key (`re_…`) |
 
 Optional build-time env (not secrets, but used by `astro.config.mjs`):
@@ -162,7 +163,7 @@ Every deploy that should keep email working:
 ```powershell
 npx wrangler secret put RESEND_API_KEY   # once / when rotating
 $env:RESEND_API_KEY = "re_..."           # same key for this build
-$env:EMDASH_SITE_URL = "https://asams.aprashar.workers.dev"
+$env:EMDASH_SITE_URL = "https://dev.talleyroad.org"
 npm run deploy
 ```
 

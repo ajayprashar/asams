@@ -8,7 +8,7 @@ import { resendEmail } from "emdash-resend";
 const siteUrl =
 	process.env.EMDASH_SITE_URL ||
 	process.env.SITE_URL ||
-	"https://asams.aprashar.workers.dev";
+	"https://dev.talleyroad.org";
 
 const plugins = [];
 

@@ -74,17 +74,26 @@ $env:RESEND_API_KEY = "re_..."   # same value as Worker secret
 npm run deploy
 ```
 
-**Live Worker:** https://asams.aprashar.workers.dev  
+**Canonical site:** https://dev.talleyroad.org  
+**Worker hostname:** https://asams.aprashar.workers.dev  
 
 `wrangler.jsonc` binds D1 `asams`, R2 `asams-media`, and KV `SESSION` (`asams-session`). Worker secrets (never commit):
 
 ```powershell
 npx wrangler secret put EMDASH_ENCRYPTION_KEY
-npx wrangler secret put EMDASH_SITE_URL          # https://asams.aprashar.workers.dev
+npx wrangler secret put EMDASH_SITE_URL          # https://dev.talleyroad.org
 npx wrangler secret put RESEND_API_KEY
 ```
 
-Admin: https://asams.aprashar.workers.dev/_emdash/admin  
+Deploy with both site URL and Resend in the build shell (secrets alone are not enough for email):
+
+```powershell
+$env:EMDASH_SITE_URL = "https://dev.talleyroad.org"
+$env:RESEND_API_KEY = "re_..."
+npm run deploy
+```
+
+Admin: https://dev.talleyroad.org/_emdash/admin  
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for resource IDs and a full reproduce checklist.
 
 ### EmDash D1 migrations

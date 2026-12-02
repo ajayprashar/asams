@@ -1,6 +1,6 @@
 # ASAMS authentication (invite-only + Resend)
 
-**Status (2026-11-30):** Working on https://asams.aprashar.workers.dev and https://dev.talleyroad.org  
+**Status (2026-12-02):** Canonical public origin is https://dev.talleyroad.org (also on https://asams.aprashar.workers.dev).  
 Architecture + resource IDs: [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Model
@@ -22,7 +22,7 @@ No Google / GitHub / Microsoft. Opening `/_emdash/admin/login` without an invite
 
 ### Admin / officer login
 
-1. https://asams.aprashar.workers.dev/_emdash/admin/login  
+1. https://dev.talleyroad.org/_emdash/admin/login  
 2. **Sign in with email link** → enter `ajay@aprashar.com`  
 3. Open the link from the inbox (From: `ASAMS <noreply@talleyroad.org>`)
 
@@ -33,7 +33,7 @@ Passkeys work if registered under **Settings → Security**.
 1. Admin → **Users** → invite (role **Subscriber** for portal access; use Admin only when intended).  
 2. EmDash emails the invite via Resend to any address (domain verified).  
 3. Invitee finishes with magic link or passkey.  
-4. They open https://asams.aprashar.workers.dev/members  
+4. They open https://dev.talleyroad.org/members  
 
 ### Member portal
 
@@ -87,7 +87,15 @@ Also keep:
 ```powershell
 npx wrangler secret put EMDASH_ENCRYPTION_KEY
 npx wrangler secret put EMDASH_SITE_URL
-# value: https://asams.aprashar.workers.dev
+# value: https://dev.talleyroad.org
+```
+
+Every email-capable deploy must also set the site URL in the **build** shell (same as the secret):
+
+```powershell
+$env:EMDASH_SITE_URL = "https://dev.talleyroad.org"
+$env:RESEND_API_KEY = "re_..."
+npm run deploy
 ```
 
 ### EmDash UI (one-time per environment)
